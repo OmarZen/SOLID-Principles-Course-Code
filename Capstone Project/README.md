@@ -15,10 +15,10 @@ This capstone ties together SRP, OCP, LSP, ISP, and DIP in a single, small proje
   - `csharp/src/services` — high-level orchestrators [SRP, DIP]
   - `csharp/src/impl` — concrete implementations [details depend on abstractions]
   - `csharp/src/app` — composition root (manual DI) [DIP]
-  - `java/src/core` — contracts (interfaces + models)
-  - `java/src/services` — orchestrators
-  - `java/src/impl` — concrete implementations
-  - `java/src/app` — composition root
+  - `java/src/core` — domain models (`capstone.core`) and ports (`capstone.core.ports`)
+  - `java/src/services` — orchestrators (`capstone.services`)
+  - `java/src/impl` — concrete implementations (`capstone.impl.*` for discount/price/payment/repo/notify/invoice)
+  - `java/src/app` — composition root (`capstone.app`)
 
 ## How the refactor maps to SOLID
 - **SRP**: Split pricing, payment, persistence, notification, invoice into separate classes. Orchestrator only coordinates.
@@ -29,7 +29,7 @@ This capstone ties together SRP, OCP, LSP, ISP, and DIP in a single, small proje
 
 ## Running the demo
 - C#: open `after/csharp/src/app/Program.cs`. The code manually wires concrete implementations and runs `OrderService.PlaceOrder` with VIP discount and Stripe.
-- Java: open `after/java/src/app/Main.java`. It manually wires the same flow and calls `service.placeOrder(order)`.
+- Java: compile with your IDE or `javac` ensuring the source root is `after/java/src` and run `capstone.app.Main`. The code wires `capstone.impl.*` classes and runs `OrderService.placeOrder`.
 
 ## Step-by-step Guide
 1) Start from `before/*` and review smells: SRP violations, concrete dependencies, hard-to-test flow.
