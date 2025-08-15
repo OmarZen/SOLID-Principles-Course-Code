@@ -15,3 +15,8 @@ class PickupOrder extends Order {
 	@Override
 	protected double calculateShipping() { return 0.0; }
 }
+
+class DeliveryOrder extends Order {
+	@Override
+	protected double calculateShipping() { return 10.0; }
+}

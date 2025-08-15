@@ -21,6 +21,9 @@ class MongoOrderRepository implements OrderRepository {
     }
 }
 
+
+
+// High-level service depends on abstraction
 class OrderManagementService {
     private final OrderRepository repo;
     public OrderManagementService(OrderRepository repo) { this.repo = repo; }

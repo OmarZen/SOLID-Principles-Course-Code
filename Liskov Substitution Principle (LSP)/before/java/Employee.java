@@ -18,3 +18,11 @@ class FullTimeEmployee extends Employee {
 	}
 	public void setFixedSalary(double s) { fixedSalary = s; }
 }
+
+
+class PartTimeEmployee extends Employee {
+	@Override
+	double calculateSalary() {
+		return hoursWorked * 5.0;
+	}
+}

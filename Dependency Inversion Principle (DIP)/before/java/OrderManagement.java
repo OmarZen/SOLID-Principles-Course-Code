@@ -13,6 +13,7 @@ class OrderDataAccess {
     }
 }
 
+// High-level service depends on low-level concrete class
 class OrderManagementService {
     private OrderDataAccess dataAccess = new OrderDataAccess(); // concrete dependency (violates DIP)
     public void processOrders() {
